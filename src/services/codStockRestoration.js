@@ -199,7 +199,10 @@ const startCODStockRestorationRecovery = (ConnectDb) => {
                 console.error("COD stock restoration recovery left pending orders:", failures.length);
             }
         } catch (error) {
-            console.error("COD stock restoration recovery failed:", error.name || "Error");
+            console.error(
+                "COD stock restoration recovery failed:",
+                error?.message || error?.name || "Unknown error",
+            );
         }
     };
     recoveryTimer = setInterval(run, RECOVERY_INTERVAL_MS);

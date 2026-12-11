@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 })
 
 app.use(cors({
-    origin: "https://shopus-project.onrender.com",
+    origin: getAllowedClientOrigins(),
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],

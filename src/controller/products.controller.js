@@ -163,7 +163,17 @@ let FetchProducts = async (req, res) => {
 
 
     } catch (error) {
-        return res.status(500).send({ success: "false", message: "Internal  Server Error" })
+        console.error("Failed to fetch public products:", error);
+        if (error?.message === "MONGODB_URL is not configured") {
+            return res.status(503).send({
+                success: false,
+                message: "Catalog database is not configured",
+            });
+        }
+        return res.status(500).send({
+            success: false,
+            message: "Unable to fetch products",
+        });
 
     }
 
