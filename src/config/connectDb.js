@@ -11,7 +11,10 @@ const ConnectDb = async () => {
     }
 
     if (!clientPromise) {
-        const client = new MongoClient(url);
+        const client = new MongoClient(url, {
+            connectTimeoutMS: 10000,
+            serverSelectionTimeoutMS: 10000,
+        });
         clientPromise = client.connect().catch((error) => {
             clientPromise = undefined;
             throw error;
