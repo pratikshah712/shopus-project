@@ -24,20 +24,19 @@ app.get("/", (req, res) => {
     return res.status(200).send({ success: true, message: "Server Started" })
 })
 
+app.use(cors({
+    origin: "https://shopus-project.onrender.com",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+}));
+
 app.use(express.json({
     limit: "1mb",
     verify: (req, _res, buffer) => {
         req.rawBody = Buffer.from(buffer);
     },
-}))
-
-
-app.use(cors({
-    origin: getAllowedClientOrigins(),
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
-}))
-
+}));
 
 app.use("/api/auth", authRoutes)
 app.use("/api/ecommerce", brandRoutes)
