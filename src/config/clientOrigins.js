@@ -3,7 +3,7 @@ const LOCAL_CLIENT_ORIGINS = [
     "http://localhost:5174",
     "http://localhost:3000",
     "http://localhost:3001",
-    "https://shopus-fullstack.onrender.com/"
+    "https://shopus-fullstack.onrender.com"
 ];
 
 const getAllowedClientOrigins = () => {
